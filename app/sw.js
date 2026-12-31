@@ -1,12 +1,7 @@
-/* 只快取靜態外殼；公開活動 API 一律走網路，避免把聚會資料留在裝置上。 */
+/* 只快取圖示等靜態檔；HTML 與程式一律走網路，避免登入後還停在舊的公開頁。 */
 const BASE = '/again/app/';
-const SHELL = 'again-shell-v6';
-const SHELL_URLS = [
-  BASE,
-  `${BASE}index.html`,
-  `${BASE}manifest.webmanifest`,
-  `${BASE}favicon.png`,
-];
+const SHELL = 'again-shell-v9';
+const SHELL_URLS = [`${BASE}manifest.webmanifest`, `${BASE}favicon.png`];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -29,22 +24,28 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(BASE) && url.pathname !== '/again/app') return;
 
+  const isDocument =
+    event.request.mode === 'navigate' ||
+    url.pathname === BASE ||
+    url.pathname === '/again/app' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css');
+
+  if (isDocument) {
+    event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        if (
-          response.ok &&
-          (url.pathname === BASE ||
-            url.pathname === '/again/app' ||
-            url.pathname.startsWith(`${BASE}icons/`))
-        ) {
+        if (response.ok && url.pathname.startsWith(`${BASE}icons/`)) {
           const copy = response.clone();
           caches.open(SHELL).then((cache) => cache.put(event.request, copy));
         }
         return response;
       })
-      .catch(() =>
-        caches.match(event.request).then((cached) => cached || caches.match(BASE)),
-      ),
+      .catch(() => caches.match(event.request)),
   );
 });
