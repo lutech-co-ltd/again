@@ -1,0 +1,23 @@
+{
+  "name": "AGAIN",
+  "short_name": "AGAIN",
+  "description": "先從場合相遇，再慢慢認識彼此。",
+  "lang": "zh-Hant",
+  "start_url": "/again/app/",
+  "scope": "/again/app/",
+  "display": "standalone",
+  "background_color": "#FFF7EC",
+  "theme_color": "#FFF7EC",
+  "icons": [
+    {
+      "src": "/again/app/icons/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/again/app/icons/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

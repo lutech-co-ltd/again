@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AGAIN</title>
+  <script>
+    (function () {
+      var path = location.pathname || '';
+      var marker = '/again/app';
+      var idx = path.indexOf(marker);
+      if (idx !== -1) {
+        var rest = path.slice(idx + marker.length) || '/';
+        if (rest.charAt(0) !== '/') rest = '/' + rest;
+        sessionStorage.setItem('againAppRedirect', rest + location.search + location.hash);
+        location.replace(path.slice(0, idx) + marker + '/');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p>找不到這個頁面。<a href="/again/">回首頁</a></p>
+</body>
+</html>

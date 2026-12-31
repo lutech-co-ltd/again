@@ -285,6 +285,17 @@ a:hover { color: var(--ink); }
   color: var(--ink-muted);
 }
 
+.hero__how {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.hero__how:hover {
+  color: var(--ink);
+}
+
 .hero__title {
   margin: 0 0 24px;
   font-family: "Noto Serif TC", Georgia, serif;
@@ -1381,6 +1392,10 @@ a:hover { color: var(--ink); }
 }
 
 .close-cta .btn { min-width: 200px; }
+
+.close-cta .hero__actions {
+  margin-bottom: 0;
+}
 
 .footer__safety {
   margin-top: 20px;
