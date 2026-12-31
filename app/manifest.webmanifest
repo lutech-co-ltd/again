@@ -6,8 +6,8 @@
   "start_url": "/again/app/",
   "scope": "/again/app/",
   "display": "standalone",
-  "background_color": "#FFF7EC",
-  "theme_color": "#FFF7EC",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
   "icons": [
     {
       "src": "/again/app/icons/pwa-192.png",

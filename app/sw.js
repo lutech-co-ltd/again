@@ -1,6 +1,6 @@
 /* 只快取靜態外殼；公開活動 API 一律走網路，避免把聚會資料留在裝置上。 */
 const BASE = '/again/app/';
-const SHELL = 'again-shell-v2';
+const SHELL = 'again-shell-v3';
 const SHELL_URLS = [
   BASE,
   `${BASE}index.html`,
