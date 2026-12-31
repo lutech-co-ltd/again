@@ -1,6 +1,6 @@
 {
   "name": "AGAIN",
-  "short_name": "AGAIN",
+  "short_name": "Again",
   "description": "先從場合相遇，再慢慢認識彼此。",
   "lang": "zh-Hant",
   "start_url": "/again/app/",
@@ -12,12 +12,26 @@
     {
       "src": "/again/app/icons/pwa-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/again/app/icons/pwa-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/again/app/icons/pwa-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/again/app/icons/pwa-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
